@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit Pomodoro — Settings</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <div class="header-brand" data-i18n="settingsTitle">🍅 Orbit Pomodoro</div>
+    <p class="header-sub" data-i18n="settingsSubtitle">Settings &amp; Statistics</p>
+  </header>
+
+  <section class="card">
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <span class="toggle-icon">🌐</span>
+        <span data-i18n="langLabel">Language</span>
+      </div>
+      <div class="lang-toggle">
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title" data-i18n="timerMode">Timer Mode</h2>
+    <div class="mode-grid">
+      <button class="mode-card" data-mode="short" id="modeShort">
+        <span class="mode-label" data-i18n="modeShort">Short</span>
+        <span class="mode-time">25 + 5</span>
+        <span class="mode-desc" data-i18n="modeShortDesc">Standard pomodoro</span>
+      </button>
+      <button class="mode-card" data-mode="long" id="modeLong">
+        <span class="mode-label" data-i18n="modeLong">Long</span>
+        <span class="mode-time">50 + 10</span>
+        <span class="mode-desc" data-i18n="modeLongDesc">Deep focus</span>
+      </button>
+      <button class="mode-card" data-mode="custom" id="modeCustom">
+        <span class="mode-label" data-i18n="modeCustom">Custom</span>
+        <span class="mode-time" data-i18n="modeCustomTime">Custom</span>
+        <span class="mode-desc" data-i18n="modeCustomDesc">Your own timing</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="card" id="cardCustom">
+    <h2 class="card-title" data-i18n="customTimer">Custom Timer</h2>
+    <div class="input-group">
+      <div class="input-field">
+        <label for="focusDuration" data-i18n="focusLabel">Focus (min)</label>
+        <div class="input-wrap">
+          <button class="adj-btn" data-target="focus" data-dir="-1">−</button>
+          <input type="number" id="focusDuration" min="1" max="180" value="25">
+          <button class="adj-btn" data-target="focus" data-dir="1">+</button>
+        </div>
+      </div>
+      <div class="input-field">
+        <label for="restDuration" data-i18n="restLabel">Rest (min)</label>
+        <div class="input-wrap">
+          <button class="adj-btn" data-target="rest" data-dir="-1">−</button>
+          <input type="number" id="restDuration" min="1" max="60" value="5">
+          <button class="adj-btn" data-target="rest" data-dir="1">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title" data-i18n="audioSection">Audio</h2>
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <span class="toggle-icon">🔇</span>
+        <span data-i18n="muteLabel">Mute Sounds</span>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="muted">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <span class="toggle-icon">🌧</span>
+        <span data-i18n="wnLabel">White Noise (Rain)</span>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="whiteNoise">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title" data-i18n="statsSection">Statistics</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-num" id="statTodayTomatoes">0</span>
+        <span class="stat-label" data-i18n="statTodayTomatoes">Today 🍅</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statTodayMinutes">0</span>
+        <span class="stat-label" data-i18n="statTodayMinutes">Today min</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statTotalTomatoes">0</span>
+        <span class="stat-label" data-i18n="statTotalTomatoes">Total 🍅</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statTotalMinutes">0</span>
+        <span class="stat-label" data-i18n="statTotalMinutes">Total min</span>
+      </div>
+    </div>
+    <button class="btn-danger" id="btnResetStats" data-i18n="resetStats">Reset Statistics</button>
+  </section>
+
+  <footer class="footer">
+    <p data-i18n="footerVersion">Orbit Pomodoro v1.0.0</p>
+  </footer>
+</div>
+<script src="locales.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
